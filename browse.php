@@ -22,7 +22,7 @@ $novels = get_all_books($conn, null, $selectedCategory);
         <span class="section-tag">Novel Catalog</span>
         <h1 class="section-title">Browse Our Novels</h1>
         <p class="section-subtitle">
-            Explore our curated novels. Choose a genre below or click any title for full details and purchase options.
+            Explore our curated novels. Click any title for full details and purchase options.
         </p>
 
 

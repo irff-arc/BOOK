@@ -18,7 +18,7 @@ if (strpos($redirect, 'http://') === 0 || strpos($redirect, 'https://') === 0) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
-    $password = trim($_POST['password'] ?? '');
+    $password = $_POST['password'] ?? '';
 
     if (empty($email) || empty($password)) {
         $error = "Please enter both your email address and password.";
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($result && $user = $result->fetch_assoc()) {
             $hashedAttempt = sha1($password);
-            if ($user['password'] === $hashedAttempt || $user['password'] === $password) {
+            if ($user['password'] === $hashedAttempt) {
                 $_SESSION['user_id'] = $user['user_id'];
                 $_SESSION['user_name'] = $user['name'];
                 $_SESSION['user_email'] = $user['email'];

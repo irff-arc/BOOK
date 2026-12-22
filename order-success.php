@@ -2,7 +2,13 @@
 // order-success.php - Dedicated Webpage for Order Confirmation & Payment Success
 require_once __DIR__ . '/includes/db.php';
 
+if (!is_logged_in()) {
+    header("Location: login.php");
+    exit;
+}
+
 $orderId = isset($_GET['order_id']) ? (int)$_GET['order_id'] : 0;
+$userId = (int)$_SESSION['user_id'];
 
 // Fetch order details from database
 $stmt = $conn->prepare("
@@ -12,10 +18,10 @@ $stmt = $conn->prepare("
     FROM `orders` o
     JOIN `book` b ON o.`ISBN` = b.`ISBN`
     JOIN `user` u ON o.`user_id` = u.`user_id`
-    WHERE o.`order_id` = ?
+    WHERE o.`order_id` = ? AND o.`user_id` = ?
     LIMIT 1
 ");
-$stmt->bind_param("i", $orderId);
+$stmt->bind_param("ii", $orderId, $userId);
 $stmt->execute();
 $res = $stmt->get_result();
 $order = ($res && $res->num_rows > 0) ? $res->fetch_assoc() : null;
@@ -42,7 +48,7 @@ require_once __DIR__ . '/includes/header.php';
         <p class="success-message">Payment Successful! Thank you for your purchase.</p>
         
         <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 2rem;">
-            Your order has been placed successfully and will be processed shortly. We've sent a confirmation email to your registered address.
+            Your order has been placed successfully and will be processed shortly.
         </p>
 
         <?php if ($order): ?>
